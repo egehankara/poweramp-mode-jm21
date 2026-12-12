@@ -19,6 +19,10 @@ public class ModTile extends TileService {
     // Apps that must survive the force-stop sweep: the player, Shizuku and this app.
     static final String KEEP = "|" + POWERAMP + "|moe.shizuku.privileged.api|dev.egehan.powerampmodu|";
 
+    // Screen-off wake gestures keep the touch panel and sensors powered.
+    static final String[] GESTURES = {"secure double_tap_to_wake", "secure wake_gesture_enabled",
+            "global ambient_tilt_to_wake", "global ambient_touch_to_wake"};
+
     static final String TAG = "PowerampModu";
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -63,6 +67,9 @@ public class ModTile extends TileService {
     private String enable() {
         StringBuilder sb = new StringBuilder();
         for (String p : GOOGLE) sb.append("pm disable-user --user 0 ").append(p).append(" ; ");
+        for (String g : GESTURES) sb.append("settings put ").append(g).append(" 0 ; ");
+        // FiiO ships with Doze off; turn it on but keep the player exempt so playback never stops.
+        sb.append("dumpsys deviceidle whitelist +").append(POWERAMP).append(" ; dumpsys deviceidle enable all ; ");
         sb.append("svc wifi disable ; am force-stop com.fiio.music ; ");
         sb.append("for p in $(pm list packages -3 | cut -d: -f2); do case '").append(KEEP)
           .append("' in *\"|$p|\"*) ;; *) am force-stop $p ;; esac; done");
@@ -72,7 +79,9 @@ public class ModTile extends TileService {
     private String disable() {
         StringBuilder sb = new StringBuilder();
         for (String p : GOOGLE) sb.append("pm enable ").append(p).append(" ; ");
-        sb.append("svc wifi enable");
+        // shortcut: gestures go back to 1 (JM21 default), not to whatever they were before; store old values if that matters.
+        for (String g : GESTURES) sb.append("settings put ").append(g).append(" 1 ; ");
+        sb.append("dumpsys deviceidle disable all ; svc wifi enable");
         return sh(sb.toString());
     }
 
