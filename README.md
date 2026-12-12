@@ -1,31 +1,33 @@
 # Poweramp Modu
 
-FiiO JM21 için hızlı ayarlar (bildirim paneli) düğmesi. FiiO'nun Pure Music modunun yerine geçer: FiiO Music yerine **Poweramp** açar ve pil için Google servislerini gerçekten kapatır.
+A quick settings tile for the FiiO JM21 that replaces FiiO's Pure Music mode: it opens **Poweramp** instead of FiiO Music and actually turns things off to save battery.
 
-## Neden
+## Why
 
-JM21'in Pure Music modu `com.fiio.music` uygulamasını kod içinde sabit olarak açar, değiştirilemez. Ayrıca Google servislerini kapatmaz; yalnızca son uygulamaları kapatır.
+The JM21's Pure Music mode hardcodes `com.fiio.music` as the player, so it cannot be changed. It also does not turn off Google services; it only closes recent apps.
 
-## Ne yapar
+## What it does
 
-Düğme **açılınca**:
+When the tile is turned **on**:
 
-- Google Play Hizmetleri, Google Services Framework ve Play Store kapatılır (`pm disable-user`)
-- Wi-Fi kapanır, Bluetooth açık kalır (Bluetooth kulaklık için)
-- Arka plandaki uygulamalar ve FiiO Music durdurulur (Poweramp ve Shizuku hariç)
-- Poweramp açılır
+- Google Play services, Google Services Framework and the Play Store are disabled (`pm disable-user`)
+- Wi-Fi turns off, Bluetooth stays on (for Bluetooth headphones)
+- Doze (Android's deep sleep) is turned on; FiiO ships with it disabled. Poweramp is added to the Doze whitelist so playback never stops
+- Screen-off wake gestures (double tap, tilt and touch to wake) are turned off
+- Background apps and FiiO Music are stopped (except Poweramp and Shizuku)
+- Poweramp opens
 
-Düğme **kapanınca** Google servisleri ve Wi-Fi geri açılır.
+When the tile is turned **off**, Google services, Wi-Fi and the wake gestures come back and Doze is disabled again.
 
-Düğmenin durumu Google Play Hizmetleri'nin açık/kapalı olmasından okunur; ayrı bir kayıt tutulmaz.
+The tile reads its state from whether Google Play services is disabled; it keeps no state of its own.
 
-## Gerekenler
+## Requirements
 
-- Android 13+ (JM21'de denendi)
-- [Shizuku](https://github.com/RikkaApps/Shizuku) (root gerekmez)
+- Android 13+ (tested on the JM21)
+- [Shizuku](https://github.com/RikkaApps/Shizuku) (no root needed)
 - Poweramp
 
-## Kurulum
+## Install
 
 ```sh
 ./gradlew assembleDebug
@@ -33,16 +35,18 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell cmd statusbar add-tile dev.egehan.powerampmodu/.ModTile
 ```
 
-Shizuku'yu bilgisayardan başlatmak için:
+To start Shizuku from a computer:
 
 ```sh
 adb shell "$(adb shell pm path moe.shizuku.privileged.api | sed 's/package://;s/base.apk//' | tr -d '\r')lib/arm64/libshizuku.so"
 ```
 
-İlk basışta Shizuku izin ister; izin verip tekrar basın.
+On the first tap Shizuku asks for permission; grant it and tap again.
 
-## Bilinen sınırlar
+## Known limits
 
-- Cihaz yeniden başlayınca Shizuku kapanır; yeniden başlatılması gerekir (bilgisayardan ya da kablosuz hata ayıklama ile).
-- Komutlar Shizuku'nun gizli `newProcess` metoduna yansıma (reflection) ile çalıştırılır. Shizuku 13.x ile çalışır; ileride bozulursa `UserService`'e geçilmeli.
-- Mod açıkken Google servisleri gerektiren uygulamalar (Play Store, bazı müzik uygulamalarının girişi) çalışmayabilir.
+- Shizuku stops when the device reboots and has to be started again (from a computer or with wireless debugging).
+- Doze set by the tile is lost on reboot; turn the mode off and on again after starting Shizuku.
+- Turning the mode off sets the wake gestures to on (the JM21 default), not to their earlier values.
+- Commands run through Shizuku's private `newProcess` method via reflection. This works with Shizuku 13.x; if it breaks, switch to a `UserService`.
+- While the mode is on, apps that need Google services (Play Store, sign-in in some music apps) may not work.
