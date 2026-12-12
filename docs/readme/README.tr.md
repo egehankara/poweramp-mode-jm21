@@ -85,8 +85,7 @@ Poweramp, Doze muafiyet listesinde kalır, bu zararsızdır. Silmek için: `adb 
 
 ## Bilinen sınırlar
 
-- Yeniden başlattıktan sonra Shizuku'yu tekrar başlat, sonra modu bir kez kapatıp aç: Doze yeniden başlatmada sıfırlanıyor.
-- Modu kapatmak uyandırma hareketlerini önceki değerlerine değil, açık konuma (JM21'in varsayılanı) getirir.
+- Yeniden başlattıktan sonra Shizuku'yu tekrar başlat. Hızlı ayarları bir sonraki açışında kutucuk Doze'u kendisi geri açar.
 - Mod açıkken Google servislerine ihtiyaç duyan uygulamalar (Play Store, bazı müzik uygulamalarında giriş) çalışmayabilir.
 - JM21'de yapıldı ve test edildi (Android 13, yazılım 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Kendi derlemen farklı bir anahtarla imzalanır, o yüzden kurmadan önce release APK'yı kaldır (tersi için de aynısı).
 
-Kutucuk durumunu Google Play Hizmetleri'nin devre dışı olup olmamasından okur, kendi durum kaydı yoktur. Komutlar Shizuku'nun özel `newProcess` metoduyla reflection üzerinden çalışır, Shizuku 13.x ile çalışıyor.
+Kutucuk modun açık olup olmadığını ve hareketlerin önceki değerlerini kendisi saklar, çünkü yazılım açılışta Google servislerini geri açabiliyor. Komutlar Shizuku'nun özel `newProcess` metoduyla reflection üzerinden çalışır, Shizuku 13.x ile çalışıyor.
 
 </details>
 

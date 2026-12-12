@@ -39,7 +39,7 @@ Touchez à nouveau et tout revient.
 Il vous faut [Poweramp](https://powerampapp.com) et [Shizuku](https://shizuku.rikka.app) (pas besoin de root).
 
 1. Sur le JM21, téléchargez **`poweramp-mode-jm21-1.0.0.apk`** depuis la [dernière version](https://github.com/egehankara/poweramp-mode-jm21/releases/latest), touchez-le et autorisez l'installation d'applis inconnues.
-2. Déroulez les réglages rapides, touchez le ✏️ crayon et faites glisser **Poweramp Mode** dans le panneau.
+2. Déroulez les réglages rapides, touchez le ✏️ crayon et faites glisser **Mode Poweramp** dans le panneau.
 3. Lancez Shizuku (voir plus bas).
 4. Touchez la tuile. La première fois, Shizuku demande une autorisation : choisissez **Allow all the time**, puis touchez à nouveau la tuile.
 
@@ -85,8 +85,7 @@ Poweramp reste sur la liste blanche de Doze, ce qui est sans danger. Pour l'en r
 
 ## Limites connues
 
-- Après un redémarrage, relancez Shizuku, puis désactivez et réactivez le mode une fois : le redémarrage réinitialise Doze.
-- Désactiver le mode remet les gestes de réveil sur activé (le réglage par défaut du JM21), pas sur leurs valeurs précédentes.
+- Après un redémarrage, relancez Shizuku. La tuile réactive Doze d'elle-même la prochaine fois que vous ouvrez les réglages rapides.
 - Tant que le mode est activé, les applis qui ont besoin des services Google (Play Store, connexion dans certaines applis de musique) peuvent ne pas fonctionner.
 - Conçu et testé sur le JM21 (Android 13, firmware 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Votre propre build est signé avec une autre clé : désinstallez l'APK de la version publiée avant de l'installer (et inversement).
 
-La tuile déduit son état du fait que les services Google Play sont désactivés ou non ; elle ne garde aucun état propre. Les commandes passent par la méthode privée `newProcess` de Shizuku, via la réflexion, ce qui fonctionne avec Shizuku 13.x.
+La tuile retient elle-même si le mode est activé ainsi que les anciennes valeurs des gestes de réveil, car le firmware peut réactiver les services Google au démarrage. Les commandes passent par la méthode privée `newProcess` de Shizuku, via la réflexion, ce qui fonctionne avec Shizuku 13.x.
 
 </details>
 

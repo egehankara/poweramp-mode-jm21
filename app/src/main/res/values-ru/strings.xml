@@ -1,0 +1,4 @@
+<resources>
+    <string name="tile_label">Режим Poweramp</string>
+    <string name="command_failed">Ошибка команды (%d)</string>
+</resources>

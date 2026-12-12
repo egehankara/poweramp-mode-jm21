@@ -85,8 +85,7 @@ Poweramp stays on the Doze whitelist, which is harmless. To remove it: `adb shel
 
 ## Known limits
 
-- After a reboot, start Shizuku again, then turn the mode off and on once: Doze is reset by the reboot.
-- Turning the mode off sets the wake gestures to on (the JM21 default), not to their earlier values.
+- After a reboot, start Shizuku again. The tile turns Doze back on by itself the next time you open quick settings.
 - While the mode is on, apps that need Google services (the Play Store, sign-in in some music apps) may not work.
 - Made and tested on the JM21 (Android 13, firmware 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 A build of your own is signed with a different key, so uninstall the release APK before installing it (and the other way round).
 
-The tile reads its state from whether Google Play services is disabled; it keeps no state of its own. Commands run through Shizuku's private `newProcess` method via reflection, which works with Shizuku 13.x.
+The tile remembers whether the mode is on and the wake gesture values from before, since the firmware can turn Google services back on at boot. Commands run through Shizuku's private `newProcess` method via reflection, which works with Shizuku 13.x.
 
 </details>
 

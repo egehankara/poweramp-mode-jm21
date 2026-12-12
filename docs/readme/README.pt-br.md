@@ -39,7 +39,7 @@ Toque de novo e tudo volta.
 Você precisa do [Poweramp](https://powerampapp.com) e do [Shizuku](https://shizuku.rikka.app) (sem root).
 
 1. No JM21, baixe **`poweramp-mode-jm21-1.0.0.apk`** da [versão mais recente](https://github.com/egehankara/poweramp-mode-jm21/releases/latest), toque nele e permita instalar apps desconhecidos.
-2. Puxe as configurações rápidas, toque no ✏️ lápis e arraste **Poweramp Mode** para o painel.
+2. Puxe as configurações rápidas, toque no ✏️ lápis e arraste **Modo Poweramp** para o painel.
 3. Inicie o Shizuku (veja abaixo).
 4. Toque no bloco. Na primeira vez o Shizuku pede permissão: escolha **Allow all the time** e depois toque no bloco de novo.
 
@@ -85,8 +85,7 @@ O Poweramp continua na lista de exceções do Doze, o que é inofensivo. Para re
 
 ## Limitações conhecidas
 
-- Depois de reiniciar, inicie o Shizuku de novo e então desligue e ligue o modo uma vez: a reinicialização zera o Doze.
-- Desligar o modo deixa os gestos para despertar ligados (o padrão do JM21), não nos valores anteriores.
+- Depois de reiniciar, inicie o Shizuku de novo. O bloco liga o Doze sozinho na próxima vez que você abrir as configurações rápidas.
 - Com o modo ligado, apps que precisam dos serviços do Google (Play Store, login em alguns apps de música) podem não funcionar.
 - Feito e testado no JM21 (Android 13, firmware 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Sua própria compilação é assinada com outra chave, então desinstale o APK da versão publicada antes de instalá-la (e vice-versa).
 
-O bloco lê seu estado conforme o Google Play Services está desativado ou não; ele não guarda estado próprio. Os comandos rodam pelo método privado `newProcess` do Shizuku via reflexão, o que funciona com o Shizuku 13.x.
+O bloco guarda por conta própria se o modo está ligado e os valores anteriores dos gestos, porque o firmware pode reativar os serviços do Google ao iniciar. Os comandos rodam pelo método privado `newProcess` do Shizuku via reflexão, o que funciona com o Shizuku 13.x.
 
 </details>
 

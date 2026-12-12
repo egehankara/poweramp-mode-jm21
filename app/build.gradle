@@ -2,7 +2,7 @@ plugins { id "com.android.application" }
 android {
     namespace "dev.egehan.powerampmode"
     compileSdk 35
-    defaultConfig { applicationId "dev.egehan.powerampmode"; minSdk 33; targetSdk 33; versionCode 1; versionName "1.0.0" }
+    defaultConfig { applicationId "dev.egehan.powerampmode"; minSdk 33; targetSdk 33; versionCode 2; versionName "1.0.0" }
 }
 dependencies {
     implementation "dev.rikka.shizuku:api:13.1.5"

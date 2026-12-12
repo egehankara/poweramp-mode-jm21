@@ -39,7 +39,7 @@ JM21 の Pure Music モードは必ず FiiO Music を開き、Google サービ�
 [Poweramp](https://powerampapp.com) と [Shizuku](https://shizuku.rikka.app) が必要です(root は不要)。
 
 1. JM21 で[最新リリース](https://github.com/egehankara/poweramp-mode-jm21/releases/latest)から **`poweramp-mode-jm21-1.0.0.apk`** をダウンロードしてタップし、提供元不明のアプリのインストールを許可します。
-2. クイック設定を引き下げ、✏️ 鉛筆をタップして **Poweramp Mode** をパネルにドラッグします。
+2. クイック設定を引き下げ、✏️ 鉛筆をタップして **Poweramp モード** をパネルにドラッグします。
 3. Shizuku を起動します(下記参照)。
 4. タイルをタップします。初回は Shizuku が許可を求めるので **Allow all the time** を選び、もう一度タイルをタップします。
 
@@ -85,8 +85,7 @@ Poweramp は Doze のホワイトリストに残りますが、害はありま�
 
 ## 既知の制限
 
-- 再起動後は Shizuku を再び起動し、モードを一度オフにしてからオンにしてください。再起動で Doze がリセットされます。
-- モードをオフにすると、起動ジェスチャーは以前の値ではなくオン(JM21 の初期値)になります。
+- 再起動後は Shizuku を再び起動してください。次にクイック設定を開いたとき、タイルが自動で Doze をオンに戻します。
 - モードがオンの間、Google サービスが必要なアプリ(Play ストア、一部の音楽アプリのログイン)は動かないことがあります。
 - JM21(Android 13、ファームウェア 1.1.4)で作成・テストしています。
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 自分でビルドした APK は別の鍵で署名されるため、インストール前にリリース版の APK をアンインストールしてください(逆の場合も同じです)。
 
-タイルは Google Play 開発者サービスが無効かどうかで状態を判断し、独自の状態は保存しません。コマンドはリフレクション経由で Shizuku の非公開メソッド `newProcess` を使って実行され、Shizuku 13.x で動作します。
+ファームウェアが起動時に Google サービスを再び有効にすることがあるため、タイルはモードのオン/オフと起動ジェスチャーの以前の値を自分で保存します。コマンドはリフレクション経由で Shizuku の非公開メソッド `newProcess` を使って実行され、Shizuku 13.x で動作します。
 
 </details>
 

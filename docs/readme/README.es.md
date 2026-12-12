@@ -39,7 +39,7 @@ Tócalo otra vez y todo vuelve.
 Necesitas [Poweramp](https://powerampapp.com) y [Shizuku](https://shizuku.rikka.app) (sin root).
 
 1. En el JM21, descarga **`poweramp-mode-jm21-1.0.0.apk`** de la [última versión](https://github.com/egehankara/poweramp-mode-jm21/releases/latest), tócalo y permite instalar apps desconocidas.
-2. Despliega los ajustes rápidos, toca el ✏️ lápiz y arrastra **Poweramp Mode** al panel.
+2. Despliega los ajustes rápidos, toca el ✏️ lápiz y arrastra **Modo Poweramp** al panel.
 3. Inicia Shizuku (ver abajo).
 4. Toca el mosaico. La primera vez Shizuku pide permiso: elige **Allow all the time** y luego toca el mosaico otra vez.
 
@@ -85,8 +85,7 @@ Poweramp sigue en la lista blanca de Doze, lo cual es inofensivo. Para quitarlo:
 
 ## Limitaciones conocidas
 
-- Tras reiniciar, vuelve a iniciar Shizuku y luego apaga y enciende el modo una vez: el reinicio restablece Doze.
-- Apagar el modo pone los gestos para activar en encendido (lo predeterminado del JM21), no en sus valores anteriores.
+- Tras reiniciar, vuelve a iniciar Shizuku. El mosaico vuelve a activar Doze por sí solo la próxima vez que abras los ajustes rápidos.
 - Mientras el modo está encendido, las apps que necesitan los servicios de Google (Play Store, el inicio de sesión de algunas apps de música) pueden no funcionar.
 - Hecho y probado en el JM21 (Android 13, firmware 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Tu propia compilación se firma con otra clave, así que desinstala el APK publicado antes de instalarla (y al revés).
 
-El mosaico lee su estado según si los Servicios de Google Play están desactivados; no guarda estado propio. Los comandos se ejecutan mediante el método privado `newProcess` de Shizuku por reflexión, lo que funciona con Shizuku 13.x.
+El mosaico recuerda por sí mismo si el modo está encendido y los valores anteriores de los gestos, porque el firmware puede volver a activar los servicios de Google al arrancar. Los comandos se ejecutan mediante el método privado `newProcess` de Shizuku por reflexión, lo que funciona con Shizuku 13.x.
 
 </details>
 

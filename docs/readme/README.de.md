@@ -39,7 +39,7 @@ Tippe noch einmal, und alles ist wieder da.
 Du brauchst [Poweramp](https://powerampapp.com) und [Shizuku](https://shizuku.rikka.app) (kein Root nötig).
 
 1. Lade auf dem JM21 **`poweramp-mode-jm21-1.0.0.apk`** aus der [neuesten Version](https://github.com/egehankara/poweramp-mode-jm21/releases/latest) herunter, tippe darauf und erlaube die Installation unbekannter Apps.
-2. Zieh die Schnelleinstellungen herunter, tippe auf den ✏️ Stift und zieh **Poweramp Mode** ins Feld.
+2. Zieh die Schnelleinstellungen herunter, tippe auf den ✏️ Stift und zieh **Poweramp-Modus** ins Feld.
 3. Starte Shizuku (siehe unten).
 4. Tippe auf die Kachel. Beim ersten Mal fragt Shizuku nach der Berechtigung: Wähle **Allow all the time** und tippe dann erneut auf die Kachel.
 
@@ -85,8 +85,7 @@ Poweramp bleibt auf der Doze-Ausnahmeliste, das ist harmlos. Zum Entfernen: `adb
 
 ## Bekannte Grenzen
 
-- Starte nach einem Neustart Shizuku erneut und schalte den Modus einmal aus und wieder ein: Der Neustart setzt Doze zurück.
-- Das Ausschalten des Modus setzt die Aufweckgesten auf an (Standard des JM21), nicht auf ihre früheren Werte.
+- Starte Shizuku nach einem Neustart erneut. Die Kachel schaltet Doze von selbst wieder ein, sobald du die Schnelleinstellungen das nächste Mal öffnest.
 - Solange der Modus an ist, funktionieren Apps, die Google-Dienste brauchen (Play Store, Anmeldung in manchen Musik-Apps), eventuell nicht.
 - Gemacht und getestet auf dem JM21 (Android 13, Firmware 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Ein eigener Build ist mit einem anderen Schlüssel signiert, deinstalliere also vorher die Release-APK (und umgekehrt).
 
-Die Kachel liest ihren Zustand daraus, ob die Google Play-Dienste deaktiviert sind, und speichert keinen eigenen Zustand. Befehle laufen per Reflection über Shizukus private Methode `newProcess`; das funktioniert mit Shizuku 13.x.
+Die Kachel merkt sich selbst, ob der Modus an ist, und die früheren Werte der Aufweckgesten, da die Firmware die Google-Dienste beim Start wieder einschalten kann. Befehle laufen per Reflection über Shizukus private Methode `newProcess`; das funktioniert mit Shizuku 13.x.
 
 </details>
 

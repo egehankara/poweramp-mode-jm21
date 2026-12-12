@@ -1,0 +1,4 @@
+<resources>
+    <string name="tile_label">Tryb Poweramp</string>
+    <string name="command_failed">Polecenie nie powiodło się (%d)</string>
+</resources>

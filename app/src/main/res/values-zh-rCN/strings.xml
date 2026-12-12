@@ -1,0 +1,4 @@
+<resources>
+    <string name="tile_label">Poweramp 模式</string>
+    <string name="command_failed">命令执行失败 (%d)</string>
+</resources>

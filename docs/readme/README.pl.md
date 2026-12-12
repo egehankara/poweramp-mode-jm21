@@ -39,7 +39,7 @@ Dotknij ponownie, a wszystko wróci.
 Potrzebujesz [Poweramp](https://powerampapp.com) i [Shizuku](https://shizuku.rikka.app) (bez roota).
 
 1. Na JM21 pobierz **`poweramp-mode-jm21-1.0.0.apk`** z [najnowszego wydania](https://github.com/egehankara/poweramp-mode-jm21/releases/latest), dotknij pliku i zezwól na instalowanie nieznanych aplikacji.
-2. Rozwiń szybkie ustawienia, dotknij ✏️ ołówka i przeciągnij **Poweramp Mode** na panel.
+2. Rozwiń szybkie ustawienia, dotknij ✏️ ołówka i przeciągnij **Tryb Poweramp** na panel.
 3. Uruchom Shizuku (zobacz niżej).
 4. Dotknij kafelka. Za pierwszym razem Shizuku poprosi o uprawnienie: wybierz **Allow all the time**, a potem dotknij kafelka jeszcze raz.
 
@@ -85,8 +85,7 @@ Poweramp zostaje na białej liście Doze, co jest nieszkodliwe. Aby go usunąć:
 
 ## Znane ograniczenia
 
-- Po restarcie uruchom ponownie Shizuku, a potem raz wyłącz i włącz tryb: restart resetuje Doze.
-- Wyłączenie trybu włącza gesty wybudzania (domyślne na JM21), zamiast przywracać ich wcześniejsze wartości.
+- Po restarcie uruchom ponownie Shizuku. Kafelek sam włączy Doze, gdy następnym razem otworzysz szybkie ustawienia.
 - Gdy tryb jest włączony, aplikacje wymagające usług Google (Sklep Play, logowanie w niektórych aplikacjach muzycznych) mogą nie działać.
 - Stworzone i przetestowane na JM21 (Android 13, oprogramowanie 1.1.4).
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Twoja własna kompilacja jest podpisana innym kluczem, więc przed jej instalacją odinstaluj APK z wydania (i odwrotnie).
 
-Kafelek odczytuje swój stan z tego, czy Usługi Google Play są wyłączone, i nie przechowuje własnego stanu. Polecenia są uruchamiane przez prywatną metodę Shizuku `newProcess` za pomocą refleksji; działa to z Shizuku 13.x.
+Kafelek sam zapamiętuje, czy tryb jest włączony, oraz wcześniejsze wartości gestów wybudzania, bo oprogramowanie może przy starcie ponownie włączyć usługi Google. Polecenia są uruchamiane przez prywatną metodę Shizuku `newProcess` za pomocą refleksji; działa to z Shizuku 13.x.
 
 </details>
 

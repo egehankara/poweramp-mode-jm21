@@ -39,7 +39,7 @@ JM21 的纯音乐（Pure Music）模式总是打开 FiiO Music，而且让 Googl
 需要 [Poweramp](https://powerampapp.com) 和 [Shizuku](https://shizuku.rikka.app)（无需 root）。
 
 1. 在 JM21 上从[最新版本](https://github.com/egehankara/poweramp-mode-jm21/releases/latest)下载 **`poweramp-mode-jm21-1.0.0.apk`**，点按它并允许安装未知应用。
-2. 下拉快捷设置，点按 ✏️ 铅笔，把 **Poweramp Mode** 拖到面板中。
+2. 下拉快捷设置，点按 ✏️ 铅笔，把 **Poweramp 模式** 拖到面板中。
 3. 启动 Shizuku（见下文）。
 4. 点按图块。第一次 Shizuku 会请求授权：选择 **Allow all the time**，然后再点按一次图块。
 
@@ -85,8 +85,7 @@ Poweramp 会留在 Doze 白名单中，这没有害处。如需移除：`adb she
 
 ## 已知限制
 
-- 重启后请重新启动 Shizuku，然后把模式关闭再开启一次：重启会重置 Doze。
-- 关闭模式会把唤醒手势设为开启（JM21 的默认值），而不是恢复到之前的值。
+- 重启后请重新启动 Shizuku。下次打开快捷设置时，图块会自动重新开启 Doze。
 - 模式开启期间，需要 Google 服务的应用（Play 商店、部分音乐应用的登录）可能无法使用。
 - 在 JM21（Android 13，固件 1.1.4）上制作并测试。
 
@@ -110,7 +109,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 你自己构建的版本使用不同的密钥签名，所以安装前请先卸载发布版 APK（反之亦然）。
 
-图块根据 Google Play 服务是否被停用来判断自身状态，不保存任何自己的状态。命令通过反射调用 Shizuku 的私有方法 `newProcess` 执行，适用于 Shizuku 13.x。
+由于固件可能在开机时重新启用 Google 服务，图块会自己记住模式是否开启以及唤醒手势之前的值。命令通过反射调用 Shizuku 的私有方法 `newProcess` 执行，适用于 Shizuku 13.x。
 
 </details>
 
