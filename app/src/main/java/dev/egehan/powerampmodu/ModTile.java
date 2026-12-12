@@ -6,6 +6,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
+import android.util.Log;
 import android.widget.Toast;
 
 import java.lang.reflect.Method;
@@ -17,6 +18,8 @@ public class ModTile extends TileService {
     static final String[] GOOGLE = {"com.google.android.gms", "com.google.android.gsf", "com.android.vending"};
     // Apps that must survive the force-stop sweep: the player, Shizuku and this app.
     static final String KEEP = "|" + POWERAMP + "|moe.shizuku.privileged.api|dev.egehan.powerampmodu|";
+
+    static final String TAG = "PowerampModu";
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -37,10 +40,12 @@ public class ModTile extends TileService {
             return;
         }
         boolean turnOn = !isOn();
+        Log.d(TAG, "click turnOn=" + turnOn);
         getQsTile().setState(Tile.STATE_UNAVAILABLE);
         getQsTile().updateTile();
         new Thread(() -> {
             String err = turnOn ? enable() : disable();
+            Log.d(TAG, "done turnOn=" + turnOn + " err=" + err);
             main.post(() -> {
                 refresh();
                 if (err != null) toast(err);
@@ -74,9 +79,11 @@ public class ModTile extends TileService {
     /** On = Google Play services disabled; no state of our own to drift out of sync. */
     private boolean isOn() {
         try {
-            int s = getPackageManager().getApplicationEnabledSetting(GOOGLE[0]);
-            return s == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER;
-        } catch (IllegalArgumentException e) {
+            boolean on = !getPackageManager().getApplicationInfo(GOOGLE[0], PackageManager.MATCH_DISABLED_COMPONENTS).enabled;
+            Log.d(TAG, "isOn=" + on);
+            return on;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w(TAG, "isOn: " + e);
             return false;
         }
     }
