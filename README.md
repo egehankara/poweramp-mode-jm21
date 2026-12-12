@@ -29,11 +29,21 @@ The tile reads its state from whether Google Play services is disabled; it keeps
 
 ## Install
 
+Download the APK from [Releases](https://github.com/egehankara/poweramp-mode-jm21/releases/latest), then:
+
+```sh
+adb install poweramp-mode-jm21-1.0.0.apk
+adb shell cmd statusbar add-tile dev.egehan.powerampmode/.ModTile
+```
+
+Or build it yourself:
+
 ```sh
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell cmd statusbar add-tile dev.egehan.powerampmode/.ModTile
 ```
+
+A build of your own is signed with a different key, so uninstall the release APK before installing it (and the other way round).
 
 To start Shizuku from a computer:
 
