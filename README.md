@@ -41,7 +41,29 @@ To start Shizuku from a computer:
 adb shell "$(adb shell pm path moe.shizuku.privileged.api | sed 's/package://;s/base.apk//' | tr -d '\r')lib/arm64/libshizuku.so"
 ```
 
-On the first tap Shizuku asks for permission; grant it and tap again.
+The tile is called **Poweramp Mode** (**Poweramp Modu** on a Turkish device).
+
+If Shizuku is not running or has not given permission yet, tapping the tile opens the Shizuku app instead. Start Shizuku or allow the permission there, then tap the tile again. After you update the app, Shizuku may ask for permission once more.
+
+If a command fails, the error is shown under the tile name.
+
+## Uninstall
+
+**Turn the mode off first**, then uninstall. Otherwise Google services, Wi-Fi and the wake gestures stay off:
+
+```sh
+adb uninstall dev.egehan.powerampmodu
+```
+
+The tile goes away with the app. If you already uninstalled it with the mode on, turn everything back on by hand:
+
+```sh
+adb shell 'for p in com.google.android.gms com.google.android.gsf com.android.vending; do pm enable $p; done
+for k in "secure double_tap_to_wake" "secure wake_gesture_enabled" "global ambient_tilt_to_wake" "global ambient_touch_to_wake"; do settings put $k 1; done
+dumpsys deviceidle disable all; svc wifi enable'
+```
+
+Poweramp stays on the Doze whitelist, which is harmless. To remove it: `adb shell dumpsys deviceidle whitelist -com.maxmpz.audioplayer`.
 
 ## Known limits
 
@@ -50,3 +72,7 @@ On the first tap Shizuku asks for permission; grant it and tap again.
 - Turning the mode off sets the wake gestures to on (the JM21 default), not to their earlier values.
 - Commands run through Shizuku's private `newProcess` method via reflection. This works with Shizuku 13.x; if it breaks, switch to a `UserService`.
 - While the mode is on, apps that need Google services (Play Store, sign-in in some music apps) may not work.
+
+## License
+
+MIT
