@@ -7,7 +7,6 @@ import android.os.Looper;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.util.Log;
-import android.widget.Toast;
 
 import java.lang.reflect.Method;
 
@@ -15,15 +14,19 @@ import rikka.shizuku.Shizuku;
 
 public class ModTile extends TileService {
     static final String POWERAMP = "com.maxmpz.audioplayer";
+    static final String SHIZUKU = "moe.shizuku.privileged.api";
     static final String[] GOOGLE = {"com.google.android.gms", "com.google.android.gsf", "com.android.vending"};
     // Apps that must survive the force-stop sweep: the player, Shizuku and this app.
-    static final String KEEP = "|" + POWERAMP + "|moe.shizuku.privileged.api|dev.egehan.powerampmodu|";
+    static final String KEEP = "|" + POWERAMP + "|" + SHIZUKU + "|dev.egehan.powerampmodu|";
 
     // Screen-off wake gestures keep the touch panel and sensors powered.
     static final String[] GESTURES = {"secure double_tap_to_wake", "secure wake_gesture_enabled",
             "global ambient_tilt_to_wake", "global ambient_touch_to_wake"};
 
     static final String TAG = "PowerampModu";
+
+    /** Last command error, shown under the tile label. */
+    private String error;
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -34,13 +37,17 @@ public class ModTile extends TileService {
 
     @Override
     public void onClick() {
-        if (!Shizuku.pingBinder()) {
-            toast("Shizuku çalışmıyor, önce onu başlat");
-            return;
-        }
-        if (Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
-            Shizuku.requestPermission(1);
-            toast("Shizuku iznini ver, sonra tekrar bas");
+        // Toasts are hidden (no notification permission) and dialogs open behind the panel,
+        // so collapse it by opening the Shizuku app, which shows whether Shizuku is running.
+        boolean running = Shizuku.pingBinder();
+        if (!running || Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
+            Intent shizuku = getPackageManager().getLaunchIntentForPackage(SHIZUKU);
+            if (shizuku != null) {
+                shizuku.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivityAndCollapse(shizuku);
+            }
+            // shortcut: fixed delay so the permission dialog lands on top of the Shizuku app; use an own activity if it ever loses the race.
+            if (running) main.postDelayed(() -> Shizuku.requestPermission(1), 1000);
             return;
         }
         boolean turnOn = !isOn();
@@ -51,9 +58,9 @@ public class ModTile extends TileService {
             String err = turnOn ? enable() : disable();
             Log.d(TAG, "done turnOn=" + turnOn + " err=" + err);
             main.post(() -> {
+                error = err;
                 refresh();
-                if (err != null) toast(err);
-                else if (turnOn) {
+                if (err == null && turnOn) {
                     Intent i = getPackageManager().getLaunchIntentForPackage(POWERAMP);
                     if (i != null) {
                         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -101,23 +108,20 @@ public class ModTile extends TileService {
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(isOn() ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
+        t.setSubtitle(error);
         t.updateTile();
     }
 
-    private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_LONG).show();
-    }
-
     // shortcut: Shizuku.newProcess is private since API 13.1; reflection works on 13.x, switch to a UserService if it breaks.
-    private static String sh(String cmd) {
+    private String sh(String cmd) {
         try {
             Method m = Shizuku.class.getDeclaredMethod("newProcess", String[].class, String[].class, String.class);
             m.setAccessible(true);
             Process p = (Process) m.invoke(null, new String[]{"sh", "-c", cmd}, null, null);
             int code = p.waitFor();
-            return code == 0 ? null : "Komut hata verdi (" + code + ")";
+            return code == 0 ? null : getString(R.string.command_failed, code);
         } catch (Exception e) {
-            return "Hata: " + e;
+            return e.toString();
         }
     }
 }

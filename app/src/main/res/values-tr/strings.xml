@@ -1,0 +1,4 @@
+<resources>
+    <string name="tile_label">Poweramp Modu</string>
+    <string name="command_failed">Komut hata verdi (%d)</string>
+</resources>

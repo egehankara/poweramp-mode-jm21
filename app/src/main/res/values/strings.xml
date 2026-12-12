@@ -1,0 +1,4 @@
+<resources>
+    <string name="tile_label">Poweramp Mode</string>
+    <string name="command_failed">Command failed (%d)</string>
+</resources>
