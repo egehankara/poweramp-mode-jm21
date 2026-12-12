@@ -1,4 +1,4 @@
-package dev.egehan.powerampmodu;
+package dev.egehan.powerampmode;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -17,13 +17,13 @@ public class ModTile extends TileService {
     static final String SHIZUKU = "moe.shizuku.privileged.api";
     static final String[] GOOGLE = {"com.google.android.gms", "com.google.android.gsf", "com.android.vending"};
     // Apps that must survive the force-stop sweep: the player, Shizuku and this app.
-    static final String KEEP = "|" + POWERAMP + "|" + SHIZUKU + "|dev.egehan.powerampmodu|";
+    static final String KEEP = "|" + POWERAMP + "|" + SHIZUKU + "|dev.egehan.powerampmode|";
 
     // Screen-off wake gestures keep the touch panel and sensors powered.
     static final String[] GESTURES = {"secure double_tap_to_wake", "secure wake_gesture_enabled",
             "global ambient_tilt_to_wake", "global ambient_touch_to_wake"};
 
-    static final String TAG = "PowerampModu";
+    static final String TAG = "PowerampMode";
 
     /** Last command error, shown under the tile label. */
     private String error;

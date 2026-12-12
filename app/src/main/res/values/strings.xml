@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Poweramp Mode JM21</string>
     <string name="tile_label">Poweramp Mode</string>
     <string name="command_failed">Command failed (%d)</string>
 </resources>

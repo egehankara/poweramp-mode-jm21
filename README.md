@@ -1,4 +1,4 @@
-# Poweramp Modu
+# Poweramp Mode JM21
 
 A quick settings tile for the FiiO JM21 that replaces FiiO's Pure Music mode: it opens **Poweramp** instead of FiiO Music and actually turns things off to save battery.
 
@@ -32,7 +32,7 @@ The tile reads its state from whether Google Play services is disabled; it keeps
 ```sh
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell cmd statusbar add-tile dev.egehan.powerampmodu/.ModTile
+adb shell cmd statusbar add-tile dev.egehan.powerampmode/.ModTile
 ```
 
 To start Shizuku from a computer:
@@ -52,7 +52,7 @@ If a command fails, the error is shown under the tile name.
 **Turn the mode off first**, then uninstall. Otherwise Google services, Wi-Fi and the wake gestures stay off:
 
 ```sh
-adb uninstall dev.egehan.powerampmodu
+adb uninstall dev.egehan.powerampmode
 ```
 
 The tile goes away with the app. If you already uninstalled it with the mode on, turn everything back on by hand:
